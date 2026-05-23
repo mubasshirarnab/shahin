@@ -30,9 +30,7 @@ export default function Navbar() {
           <Link href="#experience" className={styles.link} onClick={() => setIsOpen(false)}>Experience</Link>
           <Link href="#skills" className={styles.link} onClick={() => setIsOpen(false)}>Skills</Link>
           <Link href="#projects" className={styles.link} onClick={() => setIsOpen(false)}>Projects</Link>
-          <Link href="#awards" className={styles.link} onClick={() => setIsOpen(false)}>Awards</Link>
           <Link href="#education" className={styles.link} onClick={() => setIsOpen(false)}>Education</Link>
-          <Link href="#activities" className={styles.link} onClick={() => setIsOpen(false)}>Activities</Link>
           <Link href="#contact" className={styles.link} onClick={() => setIsOpen(false)}>Contact</Link>
           
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className={styles.downloadBtn}>

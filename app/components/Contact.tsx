@@ -14,15 +14,54 @@ const contactDetails = [
 export default function Contact() {
   const [form, setForm]   = useState({ name: '', email: '', message: '' });
   const [sent, setSent]   = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
-    setTimeout(() => setSent(false), 3000);
-    setForm({ name: '', email: '', message: '' });
+    setLoading(true);
+    setStatus({ type: null, message: '' });
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        setSent(true);
+        setStatus({
+          type: 'success',
+          message: 'Message sent successfully! Thank you for reaching out.',
+        });
+        setForm({ name: '', email: '', message: '' });
+        setTimeout(() => {
+          setSent(false);
+          setStatus({ type: null, message: '' });
+        }, 5000);
+      } else {
+        setStatus({
+          type: 'error',
+          message: data.error || 'Failed to send message. Please try again.',
+        });
+      }
+    } catch (error) {
+      console.error('Submit error:', error);
+      setStatus({
+        type: 'error',
+        message: 'Something went wrong. Please check your connection and try again.',
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -87,7 +126,7 @@ export default function Contact() {
                  className={styles.socialBtn} aria-label="LinkedIn">
                 <FiLinkedin size={19} />
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer"
+              <a href="https://github.com/shahinc213" target="_blank" rel="noopener noreferrer"
                  className={styles.socialBtn} aria-label="GitHub">
                 <FiGithub size={19} />
               </a>
@@ -136,12 +175,21 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className={styles.sendBtn} disabled={sent}>
-                  {sent
-                    ? <span className={styles.sentTxt}>✓ Message sent!</span>
-                    : <><Send size={16} /> Send Message</>
-                  }
+                <button type="submit" className={styles.sendBtn} disabled={loading || sent}>
+                  {loading ? (
+                    <span className={styles.sentTxt}>Sending...</span>
+                  ) : sent ? (
+                    <span className={styles.sentTxt}>✓ Message sent!</span>
+                  ) : (
+                    <><Send size={16} /> Send Message</>
+                  )}
                 </button>
+
+                {status.type && (
+                  <div className={`${styles.statusMsg} ${status.type === 'success' ? styles.statusSuccess : styles.statusError}`}>
+                    {status.message}
+                  </div>
+                )}
               </form>
             </div>
           </motion.div>

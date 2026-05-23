@@ -65,38 +65,17 @@ export default function About() {
         {/* LEFT COLUMN: Sticky System Specs */}
         <div className={styles.stickyColumn}>
           <motion.div className={styles.sectionHeader} variants={itemVariants}>
-            <span className={styles.sectionTag}>01 // INDEXED SPEC</span>
             <h2 className={styles.title}>
               About <span>Shahin.</span>
             </h2>
           </motion.div>
 
-          <motion.div className={styles.blueprintCard} variants={itemVariants}>
-            <div className={styles.specHeader}>
-              <div className={styles.ledIndicator} />
-              <span className={styles.specTitle}>SYSTEM PHILOSOPHY</span>
-            </div>
-            
-            <div className={styles.specGrid}>
-              <div className={styles.specRow}>
-                <span className={styles.specLabel}>CORE ARCH</span>
-                <span className={styles.specValue}>LOGIC × CREATIVE</span>
-              </div>
-              <div className={styles.specRow}>
-                <span className={styles.specLabel}>LOCATION</span>
-                <span className={styles.specValue}>DHAKA, BD [23.8° N]</span>
-              </div>
-              <div className={styles.specRow}>
-                <span className={styles.specLabel}>DEPLOYMENT</span>
-                <span className={styles.specValue}>FULL-STACK & AI DATA</span>
-              </div>
-              <div className={styles.specRow}>
-                <span className={styles.specLabel}>OPERATIONAL</span>
-                <span className={styles.specValue} style={{ color: 'var(--accent-cyan)' }}>OPTIMAL // ACTIVE</span>
-              </div>
-            </div>
-
-            <SpinningCompass />
+          <motion.div className={styles.locationClean} variants={itemVariants}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--accent-cyan)', filter: 'drop-shadow(0 0 8px rgba(0, 242, 254, 0.4))' }}>
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>Dhaka, Bangladesh</span>
           </motion.div>
         </div>
 
@@ -104,13 +83,13 @@ export default function About() {
         <div className={styles.contentColumn}>
           <motion.div className={styles.textBlock} variants={itemVariants}>
             <p className={styles.description}>
-              My <span className={styles.highlightCyan}>curiosity</span>, <span className={styles.highlightPurple}>creativity</span> and <span className={styles.highlightPink}>structured thinking</span> drive the way I approach both technology and problem-solving.
+              My curiosity, creativity and structured thinking drive the way I approach both technology and problem-solving.
             </p>
             <p className={styles.description}>
-              Drawn to <span className={styles.highlightCyan}>meaningful ideas</span>, intuitive experiences and work that blends <span className={styles.highlightPurple}>logic with human insight</span>.
+              Drawn to meaningful ideas, intuitive experiences and work that blends logic with human insight.
             </p>
             <p className={styles.description}>
-              Always exploring, learning and building with a balance of <span className={styles.highlightPink}>precision, adaptability and creativity</span>.
+              Always exploring, learning and building with a balance of precision, adaptability and creativity.
             </p>
           </motion.div>
 

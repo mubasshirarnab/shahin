@@ -31,7 +31,7 @@ export default function Footer() {
             <FiLinkedin size={18} />
           </a>
           <a
-            href="#"
+            href="https://github.com/shahinc213"
             target="_blank" rel="noopener noreferrer"
             className={styles.socialBtn} aria-label="GitHub"
           >

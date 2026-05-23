@@ -11,7 +11,7 @@ const items: CardStackItem[] = [
     fullDescription: "Led the development of an intelligent healthcare platform combining AI-powered diagnostics with hospital management functionalities. Implemented CNN-based disease detection models for breast cancer and brain tumor identification using medical imaging datasets. Developed machine learning models for cardiovascular risk prediction using patient health metrics. Designed a complete hospital management system including appointment scheduling, cabin management, pharmacy inventory, and billing modules. Built secure communication channels between patients and doctors featuring real-time messaging and medical report sharing. Implemented encryption-based data protection and role-based access control to ensure patient information security.",
     tech: ["PHP", "MySQL", "Python", "TensorFlow", "Scikit-learn", "NLP"],
     imageSrc: "/mediai.png",
-    github: "#",
+    github: "https://github.com/shahinc213/MediAI",
     href: "#",
   },
   {
@@ -21,7 +21,7 @@ const items: CardStackItem[] = [
     fullDescription: "Designed and developed a comprehensive campus management platform integrating academic resources, social interaction, and student services into a unified system. Implemented secure authentication, session management, and profile customization using Java and MySQL backend services. Developed a real-time peer-to-peer messaging system with persistent chat history stored in relational databases. Built academic service modules including peer tutoring, department-wise course resources, and exam question repositories. Integrated campus service modules such as accommodation listings, clothing rentals, bicycle rentals, and transportation services. Developed interactive user interfaces using JavaFX and FXML to ensure smooth navigation and a responsive user experience.",
     tech: ["Java", "JavaFX", "Maven", "MySQL"],
     imageSrc: "/unisphere.png",
-    github: "#",
+    github: "https://github.com/shahinc213/UniSphere",
     href: "#",
   },
   {
@@ -31,7 +31,7 @@ const items: CardStackItem[] = [
     fullDescription: "Developed a full-stack web platform designed to optimize student transportation between Notunbazar and the university campus. Implemented ride-sharing services enabling students to connect for cost-efficient rickshaw and bike rides. Built real-time shuttle tracking modules and dynamic ride request management systems while also designing a cycle rental system with identity verification and inventory management. Integrated emergency assistance services with nearby garage locator and support systems. Implemented role-based authentication, user profiles, secure messaging systems, and review-based ride feedback features. Developed a responsive user interface using Bootstrap to ensure seamless accessibility across both mobile and desktop devices.",
     tech: ["PHP", "MySQL", "JavaScript", "Bootstrap", "HTML5", "CSS3"],
     imageSrc: "/urides.png",
-    github: "#",
+    github: "https://github.com/shahinc213/URides",
     href: "#",
   },
   {

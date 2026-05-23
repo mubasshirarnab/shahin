@@ -392,22 +392,6 @@ export function CardStack<T extends CardStackItem>({
                       <FiGithub size={18} /> Source Code
                     </Link>
                   )}
-                  {selectedItem.href && (
-                    <Link href={selectedItem.href} target="_blank" rel="noreferrer"
-                      style={{
-                        display: 'flex', alignItems: 'center', gap: '0.5rem',
-                        padding: '0.8rem 1.6rem', borderRadius: '12px',
-                        background: 'transparent', border: `1px solid rgba(${modalTheme.mainRgb},0.3)`,
-                        color: modalTheme.main, fontSize: '0.85rem', fontWeight: 800,
-                        letterSpacing: '0.06em', textDecoration: 'none', textTransform: 'uppercase',
-                        transition: 'all 0.2s ease',
-                      }}
-                      onMouseEnter={e => { e.currentTarget.style.background = `rgba(${modalTheme.mainRgb},0.1)`; e.currentTarget.style.transform = 'translateY(-2px)'; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.transform = 'translateY(0)'; }}
-                    >
-                      <SquareArrowOutUpRight size={16} strokeWidth={2.5} /> Live Demo
-                    </Link>
-                  )}
                 </div>
 
               </div>
